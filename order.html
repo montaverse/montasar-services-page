@@ -1,16 +1,27 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Montaverse | أرسل طلبك</title>
-<style>body{margin:0;font-family:system-ui,Tahoma,Arial;background:#1a0b12;color:#fff;line-height:1.8}.wrap{width:min(720px,92%);margin:auto;padding:40px 0}h1{color:#ff4d8d}.card{background:#2a0f1a;border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:28px}label{display:block;font-weight:700;margin:16px 0 6px}input,select,textarea{width:100%;box-sizing:border-box;border:1px solid rgba(255,255,255,.2);background:#1a0b12;color:#fff;border-radius:14px;padding:13px;font:inherit}button{margin-top:24px;width:100%;border:0;border-radius:999px;padding:15px;font:inherit;font-weight:900;background:#800020;color:#fff;cursor:pointer}.note{color:#ffd6e7;font-size:.92rem}</style></head>
-<body><div class="wrap"><h1>Montaverse</h1><p>من المعرفة إلى الفرصة — أرسل طلبك وسنرد عليك شخصيًا.</p>
+<title>Montaverse | أرسل طلبك Send your request</title>
+<style>body{margin:0;font-family:system-ui,Tahoma,Arial;background:linear-gradient(160deg,#4a0012,#1a0b12);color:#fff;line-height:1.8;min-height:100vh}.wrap{width:min(720px,92%);margin:auto;padding:36px 0;text-align:center}.logo{width:120px;height:120px;border-radius:50%;border:3px solid #ff4d8d}h1{margin:10px 0 0}.sub{color:#ffd6e7}.card{background:rgba(255,255,255,.08);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.25);border-radius:28px;padding:28px;text-align:start;box-shadow:0 24px 70px rgba(0,0,0,.35)}label{display:block;font-weight:700;margin:16px 0 6px}input,select,textarea{width:100%;box-sizing:border-box;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);backdrop-filter:blur(10px);color:#fff;border-radius:16px;padding:13px;font:inherit}select option{color:#1a0b12}button{margin-top:24px;width:100%;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:16px;font:inherit;font-weight:900;font-size:1.05rem;background:linear-gradient(135deg,rgba(255,77,141,.55),rgba(128,0,32,.55));backdrop-filter:blur(14px);color:#fff;cursor:pointer;box-shadow:0 12px 32px rgba(199,21,90,.45)}.lang{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(10px);border-radius:999px;padding:8px 22px;color:#fff;font:inherit;font-weight:800;cursor:pointer;width:auto;margin:0}.note{color:#ffd6e7;font-size:.92rem}</style></head>
+<body><div class="wrap">
+<img class="logo" src="logo.png" alt="Montaverse">
+<h1>Montaverse</h1><p class="sub" id="slogan">من المعرفة إلى الفرصة — أرسل طلبك وسنرد عليك شخصيًا</p>
+<button class="lang" onclick="toggle()">English</button>
 <div class="card">
-<label>الاسم</label><input id="name" placeholder="اسمك">
-<label>رقم التواصل</label><input id="phone" placeholder="+...">
-<label>الخدمة</label><select id="service">
-<option>التصميم والهوية البصرية</option><option>التسويق الرقمي</option><option>صناعة المحتوى</option>
-<option>التطوير المهني (CV / LinkedIn / مقابلات)</option><option>الحلول الرقمية</option><option>أخرى</option></select>
-<label>تفاصيل الطلب</label><textarea id="details" rows="5" placeholder="اكتب ما تحتاجه بالضبط..."></textarea>
-<button onclick="send()">إرسال الطلب عبر واتساب</button>
-<p class="note">بالضغط على إرسال، تُفتح محادثة واتساب برسالتك جاهزة. راجعها ثم اضغط إرسال.</p>
+<label id="l1">الاسم</label><input id="name" placeholder="اسمك">
+<label id="l2">رقم التواصل</label><input id="phone" placeholder="+...">
+<label id="l3">الخدمة</label><select id="service">
+<option>التصميم والهوية البصرية – Design & Branding</option><option>التسويق الرقمي – Digital Marketing</option><option>صناعة المحتوى – Content Creation</option>
+<option>التطوير المهني – Career Development</option><option>الحلول الرقمية – Digital Solutions</option><option>أخرى – Other</option></select>
+<label id="l4">تفاصيل الطلب</label><textarea id="details" rows="5"></textarea>
+<button id="btn" onclick="send()">إرسال الطلب عبر واتساب</button>
+<p class="note" id="note">بالضغط على إرسال، تُفتح محادثة واتساب برسالتك جاهزة. راجعها ثم اضغط إرسال.</p>
 </div></div>
-<script>function send(){var t='طلب جديد من موقع Montaverse\nالاسم: '+name.value+'\nرقم التواصل: '+phone.value+'\nالخدمة: '+service.value+'\nالتفاصيل: '+details.value;location.href='https://wa.me/97430526108?text='+encodeURIComponent(t)}</script>
+<script>var ar=true;function toggle(){ar=!ar;document.documentElement.dir=ar?'rtl':'ltr';document.documentElement.lang=ar?'ar':'en';
+slogan.textContent=ar?'من المعرفة إلى الفرصة — أرسل طلبك وسنرد عليك شخصيًا':'From knowledge to opportunity — send your request and we reply personally';
+l1.textContent=ar?'الاسم':'Name';l2.textContent=ar?'رقم التواصل':'Contact number';l3.textContent=ar?'الخدمة':'Service';l4.textContent=ar?'تفاصيل الطلب':'Request details';
+btn.textContent=ar?'إرسال الطلب عبر واتساب':'Send request via WhatsApp';
+note.textContent=ar?'بالضغط على إرسال، تُفتح محادثة واتساب برسالتك جاهزة. راجعها ثم اضغط إرسال.':'Tapping send opens WhatsApp with your message ready. Review it, then press send.'}
+function send(){var n=document.getElementById('name').value.trim(),p=document.getElementById('phone').value.trim(),s=document.getElementById('service').value,d=document.getElementById('details').value.trim();
+if(!n||!p||!d){alert(ar?'عمّر الاسم ورقم التواصل والتفاصيل':'Please fill name, contact number and details');return}
+var t='طلب جديد من موقع Montaverse\nالاسم: '+n+'\nرقم التواصل: '+p+'\nالخدمة: '+s+'\nالتفاصيل: '+d;
+location.href='https://wa.me/97430526108?text='+encodeURIComponent(t)}</script>
 </body></html>
